@@ -1,0 +1,10 @@
+{
+	"name": "SahaMedicalAzureKeyVault",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://sahahospitalvault.vault.azure.net/"
+		}
+	}
+}
