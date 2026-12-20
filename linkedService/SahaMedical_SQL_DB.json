@@ -1,0 +1,17 @@
+{
+	"name": "SahaMedical_SQL_DB",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "sahamedicalsqlserver.database.windows.net",
+			"database": "sahamedicaldatabase",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "shubham",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQEU5NEFCQTBELTQ4OTItNDBFNS04OUIzLUJCRjI1MDIzQkQwQV84N2MxYmUxMS02NTE5LTRkYjItOWI2Yi02M2FiNzZlODg2YjUiDQp9"
+		}
+	}
+}
