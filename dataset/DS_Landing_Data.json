@@ -1,0 +1,19 @@
+{
+	"name": "DS_Landing_Data",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_SM",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileSystem": "destination"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}

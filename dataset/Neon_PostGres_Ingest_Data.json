@@ -1,0 +1,12 @@
+{
+	"name": "Neon_PostGres_Ingest_Data",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_POSTGRES_SM",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "PostgreSqlV2Table",
+		"schema": []
+	}
+}
