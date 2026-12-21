@@ -1,0 +1,185 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "sahahospitalprojectadf"
+		},
+		"LS_ADLS_SM_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLS_SM'"
+		},
+		"LS_POSTGRES_SM_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_POSTGRES_SM'"
+		},
+		"SahaMedical_SQL_DB_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'SahaMedical_SQL_DB'"
+		},
+		"sahamedicaldatastorage_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'sahamedicaldatastorage'"
+		},
+		"LS_ADLS_SM_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://sahamedicalproject.dfs.core.windows.net/"
+		},
+		"LS_POSTGRES_SM_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-steep-glade-bimrn09q-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_POSTGRES_SM_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LS_POSTGRES_SM_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"SahaMedical_SQL_DB_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sahamedicalsqlserver.database.windows.net"
+		},
+		"SahaMedical_SQL_DB_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sahamedicaldatabase"
+		},
+		"SahaMedical_SQL_DB_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "shubham"
+		},
+		"sahamedicaldatastorage_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://sahamedicalproject.dfs.core.windows.net/"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_ADLS_SM')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('LS_ADLS_SM_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('LS_ADLS_SM_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_POSTGRES_SM')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "postgresql://neondb_owner:npg_mU71vbGVxAOq@ep-steep-glade-bimrn09q-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+				"annotations": [],
+				"type": "PostgreSqlV2",
+				"typeProperties": {
+					"server": "[parameters('LS_POSTGRES_SM_properties_typeProperties_server')]",
+					"port": 5432,
+					"database": "[parameters('LS_POSTGRES_SM_properties_typeProperties_database')]",
+					"username": "[parameters('LS_POSTGRES_SM_properties_typeProperties_username')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('LS_POSTGRES_SM_password')]"
+					},
+					"sslMode": 2,
+					"authenticationType": "Basic"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SahaMedical_SQL_DB')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('SahaMedical_SQL_DB_properties_typeProperties_server')]",
+					"database": "[parameters('SahaMedical_SQL_DB_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('SahaMedical_SQL_DB_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('SahaMedical_SQL_DB_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/sahamedicaldatastorage')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('sahamedicaldatastorage_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('sahamedicaldatastorage_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/DS_Landing_Data')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "LS_ADLS_SM",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "Parquet",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileSystem": "destination"
+					},
+					"compressionCodec": "snappy"
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_ADLS_SM')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/Neon_PostGres_Ingest_Data')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "LS_POSTGRES_SM",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "PostgreSqlV2Table",
+				"schema": [],
+				"typeProperties": {}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_POSTGRES_SM')]"
+			]
+		}
+	]
+}

@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "sahahospitalprojectadf"
+		},
+		"LS_ADLS_SM_accountKey": {
+			"value": ""
+		},
+		"LS_POSTGRES_SM_password": {
+			"value": ""
+		},
+		"SahaMedical_SQL_DB_password": {
+			"value": ""
+		},
+		"sahamedicaldatastorage_accountKey": {
+			"value": ""
+		},
+		"LS_ADLS_SM_properties_typeProperties_url": {
+			"value": "https://sahamedicalproject.dfs.core.windows.net/"
+		},
+		"LS_POSTGRES_SM_properties_typeProperties_server": {
+			"value": "ep-steep-glade-bimrn09q-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_POSTGRES_SM_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_POSTGRES_SM_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"SahaMedical_SQL_DB_properties_typeProperties_server": {
+			"value": "sahamedicalsqlserver.database.windows.net"
+		},
+		"SahaMedical_SQL_DB_properties_typeProperties_database": {
+			"value": "sahamedicaldatabase"
+		},
+		"SahaMedical_SQL_DB_properties_typeProperties_userName": {
+			"value": "shubham"
+		},
+		"sahamedicaldatastorage_properties_typeProperties_url": {
+			"value": "https://sahamedicalproject.dfs.core.windows.net/"
+		}
+	}
+}
