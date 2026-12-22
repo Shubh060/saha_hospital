@@ -55,13 +55,13 @@
 			"type": "string",
 			"defaultValue": "https://sahamedicalproject.dfs.core.windows.net/"
 		},
-		"hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name": {
-			"type": "string",
-			"defaultValue": "hospitals"
-		},
 		"doctors_trigger_properties_PS_Ingest_Data_parameters_file_name": {
 			"type": "string",
 			"defaultValue": "doctors"
+		},
+		"hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name": {
+			"type": "string",
+			"defaultValue": "hospitals"
 		},
 		"patient_trigger_properties_PS_Ingest_Data_parameters_file_name": {
 			"type": "string",
@@ -130,11 +130,11 @@
 					"sahamedicaldatastorage_properties_typeProperties_url": {
 						"value": "[parameters('sahamedicaldatastorage_properties_typeProperties_url')]"
 					},
-					"hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name": {
-						"value": "[parameters('hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name')]"
-					},
 					"doctors_trigger_properties_PS_Ingest_Data_parameters_file_name": {
 						"value": "[parameters('doctors_trigger_properties_PS_Ingest_Data_parameters_file_name')]"
+					},
+					"hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name": {
+						"value": "[parameters('hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name')]"
 					},
 					"patient_trigger_properties_PS_Ingest_Data_parameters_file_name": {
 						"value": "[parameters('patient_trigger_properties_PS_Ingest_Data_parameters_file_name')]"
