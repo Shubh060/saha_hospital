@@ -47,6 +47,9 @@
 		"doctors_trigger_properties_PS_Ingest_Data_parameters_file_name": {
 			"value": "doctors"
 		},
+		"patient_trigger_properties_PS_Ingest_Data_parameters_file_name": {
+			"value": "patients"
+		},
 		"containerUri": {
 			"value": ""
 		},
