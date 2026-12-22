@@ -44,6 +44,9 @@
 		"hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name": {
 			"value": "hospitals"
 		},
+		"doctors_trigger_properties_PS_Ingest_Data_parameters_file_name": {
+			"value": "doctors"
+		},
 		"containerUri": {
 			"value": ""
 		},
