@@ -5,11 +5,20 @@
 			"referenceName": "LS_ADLS_SM",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"folder_name": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "Parquet",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
+				"folderPath": {
+					"value": "@{dataset().folder_name}",
+					"type": "Expression"
+				},
 				"fileSystem": "destination"
 			},
 			"compressionCodec": "snappy"
