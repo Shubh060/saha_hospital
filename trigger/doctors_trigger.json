@@ -1,0 +1,27 @@
+{
+	"name": "doctors_trigger",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "PS_Ingest_Data",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"file_name": "doctors"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Minute",
+				"interval": 15,
+				"startTime": "2026-12-22T04:33:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}
