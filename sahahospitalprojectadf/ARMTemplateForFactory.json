@@ -54,12 +54,98 @@
 		"sahamedicaldatastorage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://sahamedicalproject.dfs.core.windows.net/"
+		},
+		"hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name": {
+			"type": "string",
+			"defaultValue": "hospitals"
 		}
 	},
 	"variables": {
 		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
 	},
 	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/PS_Ingest_Data')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Ingest_Data",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "PostgreSqlV2Source",
+								"query": {
+									"value": "select * from PUBLIC.@{pipeline().parameters.file_name}",
+									"type": "Expression"
+								},
+								"queryTimeout": "02:00:00"
+							},
+							"sink": {
+								"type": "ParquetSink",
+								"storeSettings": {
+									"type": "AzureBlobFSWriteSettings"
+								},
+								"formatSettings": {
+									"type": "ParquetWriteSettings"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "Neon_PostGres_Ingest_Data",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "DS_Landing_Data",
+								"type": "DatasetReference",
+								"parameters": {
+									"folder_name": {
+										"value": "@{pipeline().parameters.file_name}",
+										"type": "Expression"
+									}
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"file_name": {
+						"type": "string"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/Neon_PostGres_Ingest_Data')]",
+				"[concat(variables('factoryId'), '/datasets/DS_Landing_Data')]"
+			]
+		},
 		{
 			"name": "[concat(parameters('factoryName'), '/DS_Landing_Data')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
@@ -69,11 +155,20 @@
 					"referenceName": "LS_ADLS_SM",
 					"type": "LinkedServiceReference"
 				},
+				"parameters": {
+					"folder_name": {
+						"type": "string"
+					}
+				},
 				"annotations": [],
 				"type": "Parquet",
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
+						"folderPath": {
+							"value": "@{dataset().folder_name}",
+							"type": "Expression"
+						},
 						"fileSystem": "destination"
 					},
 					"compressionCodec": "snappy"
@@ -180,6 +275,38 @@
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/hospitals_trigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "PS_Ingest_Data",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"file_name": "[parameters('hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name')]"
+						}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Minute",
+						"interval": 2,
+						"startTime": "2026-12-22T03:46:00",
+						"timeZone": "India Standard Time"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/PS_Ingest_Data')]"
+			]
 		}
 	]
 }

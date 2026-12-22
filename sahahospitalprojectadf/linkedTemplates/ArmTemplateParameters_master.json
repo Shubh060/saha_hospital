@@ -41,6 +41,9 @@
 		"sahamedicaldatastorage_properties_typeProperties_url": {
 			"value": "https://sahamedicalproject.dfs.core.windows.net/"
 		},
+		"hospitals_trigger_properties_PS_Ingest_Data_parameters_file_name": {
+			"value": "hospitals"
+		},
 		"containerUri": {
 			"value": ""
 		},
