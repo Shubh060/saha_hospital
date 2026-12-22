@@ -51,7 +51,13 @@
 				"outputs": [
 					{
 						"referenceName": "DS_Landing_Data",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"folder_name": {
+								"value": "@{pipeline().parameters.file_name}",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
